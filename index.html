@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Boca Chicken Caesar Wrap in Charleston, SC</title>
+
+    <meta
+        name="description"
+        content="Learn about the Boca Chicken Caesar Wrap, discover Charleston-area restaurants serving chicken Caesar wraps, and explore chicken wraps at Sweet Palm Coffee."
+    >
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --palm-green: #264d3d;
+            --palm-light: #edf4ef;
+            --warm-cream: #fffaf1;
+            --warm-gold: #d99b45;
+            --dark-text: #252525;
+        }
+
+        body {
+            color: var(--dark-text);
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.03rem;
+        }
+
+        .hero {
+            padding: 90px 0;
+            color: #ffffff;
+            background:
+                linear-gradient(
+                    rgba(28, 58, 46, 0.92),
+                    rgba(28, 58, 46, 0.92)
+                ),
+                linear-gradient(135deg, #264d3d, #3d705a);
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 15px;
+            margin-bottom: 18px;
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08rem;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            font-size: clamp(2.3rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .hero .lead {
+            max-width: 920px;
+            margin-top: 25px;
+            font-size: 1.16rem;
+        }
+
+        .section-padding {
+            padding: 75px 0;
+        }
+
+        .cream-section {
+            background-color: var(--warm-cream);
+        }
+
+        .green-section {
+            background-color: var(--palm-light);
+        }
+
+        .section-heading {
+            max-width: 780px;
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            color: var(--palm-green);
+            font-weight: 800;
+        }
+
+        .food-card {
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
+            border: 0;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(35, 55, 45, 0.09);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(35, 55, 45, 0.14);
+        }
+
+        .food-card .card-body {
+            padding: 28px;
+        }
+
+        .food-card h3 {
+            color: var(--palm-green);
+            font-size: 1.3rem;
+            font-weight: 750;
+        }
+
+        .location-label {
+            color: #6c757d;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .featured-wrap {
+            padding: 38px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #264d3d, #3f755d);
+            border-radius: 22px;
+            box-shadow: 0 14px 35px rgba(31, 63, 50, 0.18);
+        }
+
+        .featured-wrap h2,
+        .featured-wrap h3 {
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .menu-price {
+            display: inline-block;
+            padding: 7px 15px;
+            color: #2f4d3d;
+            background-color: #ffffff;
+            border-radius: 50rem;
+            font-weight: 800;
+        }
+
+        .ingredient-list {
+            margin: 22px 0;
+        }
+
+        .ingredient-list li {
+            margin-bottom: 8px;
+        }
+
+        .menu-item-card {
+            height: 100%;
+            padding: 28px;
+            background-color: #ffffff;
+            border-left: 5px solid var(--warm-gold);
+            border-radius: 14px;
+            box-shadow: 0 7px 24px rgba(35, 55, 45, 0.08);
+        }
+
+        .menu-item-card h3 {
+            color: var(--palm-green);
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .btn-palm {
+            color: #ffffff;
+            background-color: var(--palm-green);
+            border-color: var(--palm-green);
+            font-weight: 700;
+        }
+
+        .btn-palm:hover,
+        .btn-palm:focus {
+            color: #ffffff;
+            background-color: #173b2d;
+            border-color: #173b2d;
+        }
+
+        .btn-gold {
+            color: #212121;
+            background-color: var(--warm-gold);
+            border-color: var(--warm-gold);
+            font-weight: 750;
+        }
+
+        .btn-gold:hover,
+        .btn-gold:focus {
+            color: #212121;
+            background-color: #efb45f;
+            border-color: #efb45f;
+        }
+
+        .cta-section {
+            padding: 70px 0;
+            text-align: center;
+            color: #ffffff;
+            background-color: var(--palm-green);
+        }
+
+        footer {
+            padding: 32px 0;
+            color: #dddddd;
+            background-color: #17251f;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+
+        @media (max-width: 767.98px) {
+            .hero {
+                padding: 65px 0;
+            }
+
+            .section-padding {
+                padding: 55px 0;
+            }
+
+            .featured-wrap {
+                padding: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#top">Charleston Food Guide</a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavigation"
+                aria-controls="mainNavigation"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About the Wrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#locations">Where to Find It</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sweet-palm">Sweet Palm Coffee</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="top">
+
+        <!-- Hero and first recipe paragraph -->
+        <header class="hero">
+            <div class="container">
+                <span class="hero-label">Charleston Food Favorite</span>
+
+                <h1>The Boca Chicken Caesar Wrap in Charleston</h1>
+
+                <!-- The recipe is intentionally placed in the first paragraph -->
+                <p class="lead">
+                    To make a Boca Chicken Caesar Wrap, season chicken breast or
+                    crispy chicken pieces with salt, black pepper, garlic powder
+                    and a small amount of paprika, then grill or cook the chicken
+                    until it is fully done and golden on the outside. Chop the
+                    chicken and toss it with cold, crisp romaine lettuce, grated
+                    or shaved Parmesan cheese, crunchy croutons and creamy Caesar
+                    dressing. Spoon the mixture into the center of a warm flour
+                    tortilla, fold in the sides, roll it tightly and lightly toast
+                    the finished wrap in a skillet or sandwich press until the
+                    tortilla is warm and slightly crisp.
+                </p>
+
+            </div>
+        </header>
+
+        <!-- About -->
+        <section class="section-padding cream-section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>What Is a Boca Chicken Caesar Wrap?</h2>
+
+                    <p class="mb-0">
+                        The Boca Chicken Caesar Wrap combines the familiar flavor
+                        of a chicken Caesar salad with the convenience of a
+                        handheld lunch. Crisp lettuce, savory chicken, Parmesan,
+                        Caesar dressing and a soft tortilla create a balance of
+                        creamy, crunchy, salty and satisfying flavors.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <h3>Crispy or Grilled Chicken</h3>
+                                <p class="mb-0">
+                                    Chicken gives the wrap its filling center.
+                                    Crispy chicken adds a rich crunch, while
+                                    grilled chicken creates a lighter version
+                                    with a smoky, freshly cooked flavor.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <h3>Classic Caesar Flavor</h3>
+                                <p class="mb-0">
+                                    Romaine, Parmesan and Caesar dressing produce
+                                    the recognizable flavor of a Caesar salad.
+                                    Croutons can be added inside the wrap for
+                                    extra texture in every bite.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <h3>A Convenient Charleston Lunch</h3>
+                                <p class="mb-0">
+                                    A chicken Caesar wrap is easy to carry while
+                                    walking King Street, taking a lunch break or
+                                    exploring the greater Charleston area.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations -->
+        <section class="section-padding" id="locations">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Places Serving Chicken Caesar Wraps Near Charleston</h2>
+
+                    <p class="mb-0">
+                        Charleston-area diners can find different versions of the
+                        chicken Caesar wrap throughout downtown Charleston,
+                        Mount Pleasant, North Charleston and Summerville. Recipes,
+                        prices and availability can change, so check each
+                        restaurant’s current menu before visiting.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- Sweet Palm -->
+                    <div class="col-lg-6">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <p class="location-label mb-2">
+                                    DOWNTOWN CHARLESTON
+                                </p>
+
+                                <h3>Sweet Palm Coffee</h3>
+
+                                <p>
+                                    Sweet Palm Coffee lists the Boca Chicken
+                                    Caesar Wrap among its café favorites. The
+                                    downtown version features crispy chicken,
+                                    romaine, croutons, Parmesan and house-made
+                                    Caesar dressing. Customers can order it as a
+                                    wrap or salad.
+                                </p>
+
+                                <p class="mb-3">
+                                    <strong>Address:</strong><br>
+                                    471 King Street<br>
+                                    Charleston, SC 29403
+                                </p>
+
+                                <a
+                                    class="btn btn-palm"
+                                    href="https://www.sweetpalmcoffee.com/menu"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View Sweet Palm’s Menu
+                                </a>
+                                <div class="mt-4">
+                                <a class="btn btn-gold btn-lg me-2 mb-2" href="#sweet-palm">
+                                    See Sweet Palm’s Wrap
+                                </a>
+
+                            </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- King Street Grille -->
+                    <div class="col-lg-6">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <p class="location-label mb-2">
+                                    MOUNT PLEASANT
+                                </p>
+
+                                <h3>King Street Grille</h3>
+
+                                <p>
+                                    King Street Grille’s menu includes a Chicken
+                                    Caesar Wrap made with romaine, Caesar
+                                    dressing, Parmesan and warm grilled chicken
+                                    in a wheat wrap. Its menu also offers a
+                                    blackened chicken and cheddar-wrap variation.
+                                </p>
+
+                                <p>
+                                    This is a convenient option for diners looking
+                                    for a sports-bar-style chicken Caesar wrap in
+                                    the Mount Pleasant area.
+                                </p>
+
+                                <a
+                                    class="btn btn-outline-dark"
+                                    href="https://pleasant.thekingstreetgrille.com/mt-pleasant-myrtle-beach-king-street-grille-mt-pleasant-food-menu"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View Restaurant Menu
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Steel City Pizza -->
+                    <div class="col-lg-6">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <p class="location-label mb-2">
+                                    NORTH CHARLESTON
+                                </p>
+
+                                <h3>Steel City Pizza</h3>
+
+                                <p>
+                                    Steel City Pizza in North Charleston lists a
+                                    Chicken Caesar Wrap prepared with a choice of
+                                    fried or grilled chicken breast, lettuce and
+                                    creamy Caesar dressing inside a flour
+                                    tortilla.
+                                </p>
+
+                                <p class="mb-3">
+                                    <strong>Address:</strong><br>
+                                    8600 Dorchester Road<br>
+                                    North Charleston, SC
+                                </p>
+
+                                <a
+                                    class="btn btn-outline-dark"
+                                    href="https://nchas.toast.site/order/steel-city-pizza-north-charleston-8600-dorchester-road/item-chicken-caesar-wrap_16ca2891-d55b-4b07-9f1f-55fdf55e7abc"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View Restaurant Menu
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Viva Chicken -->
+                    <div class="col-lg-6">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <p class="location-label mb-2">
+                                    SUMMERVILLE / NEXTON
+                                </p>
+
+                                <h3>Viva Chicken</h3>
+
+                                <p>
+                                    Viva Chicken offers a Peruvian-inspired
+                                    Chicken Caesar Wrap with pulled chicken,
+                                    romaine and Parmesan tossed in Huacatay
+                                    Caesar dressing. It is wrapped in a
+                                    sun-dried tomato tortilla and served with a
+                                    choice of side.
+                                </p>
+
+                                <p class="mb-3">
+                                    <strong>Address:</strong><br>
+                                    506 Nexton Square Drive, Suite 103<br>
+                                    Summerville, SC 29483
+                                </p>
+
+                                <a
+                                    class="btn btn-outline-dark"
+                                    href="https://vivachicken.com/menus/"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View Restaurant Menu
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sweet Palm Feature -->
+        <section class="section-padding green-section" id="sweet-palm">
+            <div class="container">
+
+                <div class="featured-wrap mb-5">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-8">
+                            <p class="text-uppercase fw-bold mb-2">
+                                Featured Sweet Palm Coffee Menu Item
+                            </p>
+
+                            <h2>Boca Chicken Caesar Wrap</h2>
+
+                            <p class="fs-5">
+                                Sweet Palm Coffee’s Boca Chicken Caesar Wrap
+                                combines crispy chicken with crisp romaine,
+                                crunchy croutons, Parmesan cheese and house-made
+                                Caesar dressing. Guests can order the mixture
+                                wrapped in a tortilla or prepared as a salad.
+                            </p>
+
+                            <ul class="ingredient-list">
+                                <li>Crispy chicken</li>
+                                <li>Crisp romaine lettuce</li>
+                                <li>Crunchy croutons</li>
+                                <li>Parmesan cheese</li>
+                                <li>House-made Caesar dressing</li>
+                                <li>Standard or zero-net-carb wrap option</li>
+                            </ul>
+
+                            <a
+                                class="btn btn-gold btn-lg"
+                                href="https://www.sweetpalmcoffee.com/menu"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Explore the Full Menu
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 text-lg-end">
+                            <span class="menu-price">Listed at $12.50</span>
+
+                            <p class="mt-3 mb-0">
+                                Sweet Palm Coffee<br>
+                                471 King Street<br>
+                                Charleston, SC 29403
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Other Chicken and Caesar Wrap Options</h2>
+
+                    <p class="mb-0">
+                        Sweet Palm’s menu expands beyond the traditional Boca
+                        Chicken Caesar Wrap with a spicy chicken option and
+                        additional Caesar-inspired variations.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <article class="menu-item-card">
+                            <h3>Spicy Caesar Wrap</h3>
+
+                            <p>
+                                Crispy chicken is tossed in Buffalo sauce and
+                                combined with romaine, Parmesan and Caesar
+                                dressing. This option adds a noticeable spicy
+                                flavor while retaining the creamy Caesar base.
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Menu price:</strong> $13.49
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <article class="menu-item-card">
+                            <h3>Boca Caesar Salad Option</h3>
+
+                            <p>
+                                Customers who want the Boca flavors without a
+                                tortilla can order the crispy chicken, romaine,
+                                croutons, Parmesan and house-made Caesar dressing
+                                as a salad.
+                            </p>
+
+                            <p class="mb-0">
+                                This provides the same central ingredients in a
+                                fork-friendly format.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <article class="menu-item-card">
+                            <h3>BLT Caesar Wrap</h3>
+
+                            <p>
+                                Sweet Palm also lists a BLT Caesar Wrap featuring
+                                the familiar combination of bacon, lettuce and
+                                tomato presented as a Caesar-style wrap.
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Menu price:</strong> $14.49
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pairings -->
+        <section class="section-padding cream-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Complete Your Meal at Sweet Palm Coffee</h2>
+
+                    <p class="mb-0">
+                        A savory chicken Caesar wrap can be paired with one of
+                        Sweet Palm’s café drinks or followed by a house-made
+                        pastry for dessert.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <h3>Sweet Palm Latte</h3>
+                                <p class="mb-0">
+                                    The signature latte is prepared with Sweet
+                                    Palm’s syrup featuring vanilla bean, palm
+                                    blossom and warm spices, finished with sweet
+                                    cream.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <h3>Charleston Lemon Cream Iced Tea</h3>
+                                <p class="mb-0">
+                                    Lemon sweet tea topped with lemon cold foam
+                                    provides a cold and refreshing contrast to a
+                                    rich, savory chicken wrap.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="food-card card">
+                            <div class="card-body">
+                                <h3>Homemade Cinnamon Roll</h3>
+                                <p class="mb-0">
+                                    Finish the meal with one of Sweet Palm’s
+                                    fresh, in-store cinnamon rolls for a warm and
+                                    sweet bakery-style treat.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="fw-bold">
+                    Try the Boca Chicken Caesar Wrap on King Street
+                </h2>
+
+                <p class="fs-5 mx-auto" style="max-width: 720px;">
+                    Visit Sweet Palm Coffee in downtown Charleston for a crispy,
+                    creamy and satisfying wrap served in a relaxed King Street
+                    café.
+                </p>
+
+                <a
+                    class="btn btn-gold btn-lg me-2 mb-2"
+                    href="https://www.sweetpalmcoffee.com/"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Sweet Palm Coffee
+                </a>
+
+                <a
+                    class="btn btn-outline-light btn-lg mb-2"
+                    href="https://www.sweetpalmcoffee.com/menu"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    View the Menu
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-2">
+                Charleston Food Guide — Boca Chicken Caesar Wrap
+            </p>
+
+            <p class="small mb-0">
+                Restaurant menus, prices and availability are subject to
+                change. Contact each business or review its current menu before
+                visiting.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+</html>

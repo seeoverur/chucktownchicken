@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>About Charleston Chicken Guide</title>
+
+    <meta
+        name="description"
+        content="Learn about Charleston Chicken Guide, a local food website highlighting great places to find chicken, chicken wraps and sandwiches throughout Charleston, South Carolina."
+    >
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --dark-green: #244536;
+            --medium-green: #3e6a55;
+            --light-green: #eef5f1;
+            --cream: #fff9ef;
+            --gold: #dca24c;
+            --dark-text: #252525;
+        }
+
+        body {
+            color: var(--dark-text);
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 0.03rem;
+        }
+
+        .hero {
+            padding: 100px 0;
+            color: #ffffff;
+            background:
+                linear-gradient(
+                    rgba(25, 54, 42, 0.92),
+                    rgba(25, 54, 42, 0.92)
+                ),
+                linear-gradient(135deg, var(--dark-green), var(--medium-green));
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.08;
+        }
+
+        .hero p {
+            max-width: 850px;
+            font-size: 1.2rem;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 16px;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
+        }
+
+        .section-padding {
+            padding: 75px 0;
+        }
+
+        .cream-section {
+            background-color: var(--cream);
+        }
+
+        .green-section {
+            background-color: var(--light-green);
+        }
+
+        .section-title {
+            color: var(--dark-green);
+            font-weight: 800;
+        }
+
+        .content-box {
+            padding: 36px;
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(36, 69, 54, 0.09);
+        }
+
+        .category-card {
+            height: 100%;
+            padding: 30px;
+            background-color: #ffffff;
+            border: 0;
+            border-radius: 18px;
+            box-shadow: 0 8px 26px rgba(36, 69, 54, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 34px rgba(36, 69, 54, 0.14);
+        }
+
+        .category-card h3 {
+            color: var(--dark-green);
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .category-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            margin-bottom: 22px;
+            background-color: var(--light-green);
+            border-radius: 50%;
+            font-size: 1.7rem;
+        }
+
+        .location-list {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .location-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .location-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .btn-food {
+            color: #ffffff;
+            background-color: var(--dark-green);
+            border-color: var(--dark-green);
+            font-weight: 700;
+        }
+
+        .btn-food:hover,
+        .btn-food:focus {
+            color: #ffffff;
+            background-color: #173326;
+            border-color: #173326;
+        }
+
+        .btn-gold {
+            color: #222222;
+            background-color: var(--gold);
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+
+        .btn-gold:hover,
+        .btn-gold:focus {
+            color: #222222;
+            background-color: #efb75f;
+            border-color: #efb75f;
+        }
+
+        .cta-section {
+            padding: 75px 0;
+            color: #ffffff;
+            text-align: center;
+            background-color: var(--dark-green);
+        }
+
+        footer {
+            padding: 32px 0;
+            color: #d7d7d7;
+            background-color: #16231d;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+
+        @media (max-width: 767.98px) {
+            .hero {
+                padding: 70px 0;
+            }
+
+            .section-padding {
+                padding: 55px 0;
+            }
+
+            .content-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                Charleston Chicken Guide
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavigation"
+                aria-controls="mainNavigation"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="chicken-wraps.html">
+                            Chicken Wraps
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="sandwiches.html">
+                            Sandwiches
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Hero -->
+        <header class="hero">
+            <div class="container">
+                <span class="hero-label">About Our Food Guide</span>
+
+                <h1>
+                    Helping Charleston Find Great Chicken, Wraps and Sandwiches
+                </h1>
+
+                <p class="mt-4 mb-0">
+                    Charleston Chicken Guide is a local food website created to
+                    help residents and visitors discover great places to buy
+                    chicken dishes, chicken wraps, sandwiches and other
+                    satisfying meals throughout the Charleston area.
+                </p>
+            </div>
+        </header>
+
+        <!-- About -->
+        <section class="section-padding cream-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <div class="content-box">
+                            <h2 class="section-title mb-4">
+                                About Charleston Chicken Guide
+                            </h2>
+
+                            <p>
+                                Charleston is known for its historic streets,
+                                coastal atmosphere and impressive restaurant
+                                scene. While seafood and traditional Southern
+                                cooking receive plenty of attention, the city is
+                                also filled with restaurants, cafés and casual
+                                eateries serving excellent chicken dishes.
+                                Charleston Chicken Guide was created to bring
+                                those options together in one convenient place.
+                            </p>
+
+                            <p>
+                                Our website highlights restaurants where diners
+                                can find crispy chicken, grilled chicken,
+                                chicken Caesar wraps, spicy chicken wraps,
+                                chicken sandwiches and other popular handheld
+                                meals. We focus on food that is convenient,
+                                flavorful and easy to enjoy during a lunch
+                                break, a shopping trip or a day of exploring
+                                Charleston.
+                            </p>
+
+                            <p class="mb-0">
+                                Whether you are searching for a quick chicken
+                                wrap on King Street, a crispy chicken sandwich
+                                in Mount Pleasant or a casual lunch in North
+                                Charleston, our goal is to help you find a local
+                                restaurant worth visiting.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="content-box">
+                            <h2 class="section-title mb-4">
+                                Areas We Cover
+                            </h2>
+
+                            <p>
+                                Our food guides may include restaurants and
+                                cafés located throughout the greater Charleston
+                                region.
+                            </p>
+
+                            <ul class="location-list mb-0">
+                                <li>Downtown Charleston</li>
+                                <li>King Street</li>
+                                <li>Mount Pleasant</li>
+                                <li>West Ashley</li>
+                                <li>North Charleston</li>
+                                <li>Daniel Island</li>
+                                <li>James Island</li>
+                                <li>Summerville and Nexton</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section-padding green-section">
+            <div class="container">
+                <div class="text-center mx-auto mb-5" style="max-width: 780px;">
+                    <h2 class="section-title">
+                        The Foods We Highlight
+                    </h2>
+
+                    <p class="mb-0">
+                        Our pages focus on approachable Charleston food options
+                        that work well for lunch, dinner, takeout or a quick meal
+                        while exploring the city.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <article class="category-card">
+                            <div class="category-icon">🍗</div>
+
+                            <h3>Chicken Dishes</h3>
+
+                            <p class="mb-0">
+                                We feature grilled, fried, crispy and seasoned
+                                chicken served in salads, bowls, plates and
+                                specialty café meals. These guides help readers
+                                compare different styles of chicken available
+                                around Charleston.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <article class="category-card">
+                            <div class="category-icon">🌯</div>
+
+                            <h3>Chicken Wraps</h3>
+
+                            <p class="mb-0">
+                                Chicken wraps are convenient, filling and easy
+                                to customize. We highlight chicken Caesar wraps,
+                                Buffalo chicken wraps, grilled chicken wraps and
+                                specialty creations offered by Charleston
+                                restaurants.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <article class="category-card">
+                            <div class="category-icon">🥪</div>
+
+                            <h3>Chicken Sandwiches</h3>
+
+                            <p class="mb-0">
+                                From crispy chicken sandwiches with pickles to
+                                grilled chicken sandwiches with fresh toppings,
+                                we introduce readers to restaurants serving some
+                                of Charleston’s most satisfying handheld meals.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <h2 class="section-title">
+                            Supporting Charleston Restaurants
+                        </h2>
+
+                        <p>
+                            Charleston Chicken Guide is designed to give local
+                            food businesses another place to be discovered.
+                            Independent cafés, neighborhood restaurants and
+                            locally owned eateries are an important part of the
+                            Charleston dining community.
+                        </p>
+
+                        <p>
+                            By highlighting menu items, restaurant locations and
+                            different styles of chicken dishes, we hope to
+                            connect hungry customers with businesses they may
+                            not have discovered otherwise.
+                        </p>
+
+                        <p class="mb-0">
+                            We also want to make food searches easier. Instead
+                            of browsing through dozens of unrelated menus,
+                            readers can use our guides to find restaurants that
+                            offer the specific type of chicken wrap or sandwich
+                            they are craving.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="content-box">
+                            <h2 class="section-title">
+                                What Readers Can Expect
+                            </h2>
+
+                            <p>
+                                Our food pages may include descriptions of menu
+                                items, common ingredients, restaurant locations,
+                                links to business websites and suggestions for
+                                other nearby foods to try.
+                            </p>
+
+                            <p>
+                                We aim to make every guide useful for Charleston
+                                residents, college students, downtown workers,
+                                families and visitors planning where to eat.
+                            </p>
+
+                            <p class="mb-0">
+                                Restaurant menus, hours and prices can change.
+                                Readers should always check with the restaurant
+                                before visiting or placing an order.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Food -->
+        <section class="section-padding cream-section">
+            <div class="container">
+                <div class="text-center mx-auto" style="max-width: 850px;">
+                    <h2 class="section-title">
+                        Discover Your Next Charleston Meal
+                    </h2>
+
+                    <p>
+                        A great chicken meal does not have to be complicated.
+                        Sometimes all you need is crispy chicken, fresh lettuce,
+                        flavorful sauce and a warm tortilla. Other times, a
+                        toasted chicken sandwich with cheese, vegetables and a
+                        side is the perfect choice.
+                    </p>
+
+                    <p class="mb-4">
+                        Browse our Charleston food guides to discover chicken
+                        Caesar wraps, spicy wraps, grilled chicken sandwiches
+                        and other local favorites.
+                    </p>
+
+                    <a
+                        class="btn btn-food btn-lg me-2 mb-2"
+                        href="chicken-wraps.html"
+                    >
+                        Explore Chicken Wraps
+                    </a>
+
+                    <a
+                        class="btn btn-outline-dark btn-lg mb-2"
+                        href="sandwiches.html"
+                    >
+                        Explore Sandwiches
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="fw-bold">
+                    Find Great Chicken in Charleston
+                </h2>
+
+                <p class="fs-5 mx-auto mb-4" style="max-width: 760px;">
+                    Start exploring local restaurants, cafés and neighborhood
+                    food spots serving chicken wraps, sandwiches and other
+                    flavorful meals throughout Charleston.
+                </p>
+
+                <a class="btn btn-gold btn-lg" href="index.html">
+                    Browse the Food Guide
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-2">
+                Charleston Chicken Guide
+            </p>
+
+            <p class="small mb-0">
+                Highlighting great places to find chicken, chicken wraps and
+                sandwiches throughout Charleston, South Carolina.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+</html>

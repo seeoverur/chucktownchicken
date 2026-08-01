@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Fast Food Chicken Places in Charleston, SC</title>
+
+    <meta
+        name="description"
+        content="Discover fast food, fast-casual and takeout restaurants serving chicken sandwiches, chicken wraps, fried chicken and wings in Charleston, South Carolina."
+    >
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --chicken-red: #a72d24;
+            --chicken-dark: #3a211d;
+            --chicken-gold: #e6a83b;
+            --chicken-cream: #fff8e9;
+            --chicken-light: #f5eee7;
+            --chicken-green: #2f5b46;
+            --text-dark: #292421;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 0.02rem;
+        }
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            background:
+                linear-gradient(
+                    rgba(48, 25, 20, 0.89),
+                    rgba(48, 25, 20, 0.89)
+                ),
+                linear-gradient(
+                    135deg,
+                    #7a211b,
+                    #3a211d
+                );
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 17px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.09rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 900px;
+            font-size: clamp(2.6rem, 7vw, 5.3rem);
+            font-weight: 900;
+            line-height: 1.03;
+        }
+
+        .hero .lead {
+            max-width: 900px;
+            margin-top: 25px;
+            font-size: 1.22rem;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .cream-section {
+            background-color: var(--chicken-cream);
+        }
+
+        .light-section {
+            background-color: var(--chicken-light);
+        }
+
+        .section-heading {
+            max-width: 850px;
+            margin-bottom: 42px;
+        }
+
+        .section-heading h2 {
+            color: var(--chicken-dark);
+            font-weight: 900;
+        }
+
+        .section-label {
+            margin-bottom: 8px;
+            color: var(--chicken-red);
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
+        }
+
+        .restaurant-card {
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
+            border: 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 32px rgba(55, 35, 28, 0.1);
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(55, 35, 28, 0.16);
+        }
+
+        .restaurant-card .card-body {
+            padding: 30px;
+        }
+
+        .restaurant-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            margin-bottom: 22px;
+            color: #ffffff;
+            background-color: var(--chicken-red);
+            border-radius: 50%;
+            font-size: 1.25rem;
+            font-weight: 900;
+        }
+
+        .restaurant-card h3 {
+            color: var(--chicken-dark);
+            font-size: 1.45rem;
+            font-weight: 850;
+        }
+
+        .restaurant-type {
+            display: inline-block;
+            padding: 5px 12px;
+            margin-bottom: 16px;
+            color: var(--chicken-red);
+            background-color: #fff0ed;
+            border-radius: 50rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .menu-list {
+            padding-left: 0;
+            margin-bottom: 0;
+            list-style: none;
+        }
+
+        .menu-list li {
+            position: relative;
+            padding: 8px 0 8px 25px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .menu-list li::before {
+            position: absolute;
+            left: 0;
+            color: var(--chicken-red);
+            content: "✓";
+            font-weight: 900;
+        }
+
+        .menu-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .featured-card {
+            padding: 42px;
+            color: #ffffff;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--chicken-green),
+                    #18392b
+                );
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(30, 65, 48, 0.2);
+        }
+
+        .featured-card h2,
+        .featured-card h3 {
+            color: #ffffff;
+            font-weight: 900;
+        }
+
+        .featured-label {
+            display: inline-block;
+            padding: 7px 15px;
+            margin-bottom: 18px;
+            color: #213d30;
+            background-color: #ffffff;
+            border-radius: 50rem;
+            font-size: 0.82rem;
+            font-weight: 900;
+            letter-spacing: 0.07rem;
+            text-transform: uppercase;
+        }
+
+        .ingredient-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            margin: 4px 3px;
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .address-box {
+            padding: 25px;
+            color: var(--chicken-dark);
+            background-color: #ffffff;
+            border-radius: 16px;
+        }
+
+        .comparison-table {
+            overflow: hidden;
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 9px 30px rgba(55, 35, 28, 0.09);
+        }
+
+        .comparison-table thead th {
+            padding: 18px;
+            color: #ffffff;
+            background-color: var(--chicken-dark);
+            border: 0;
+        }
+
+        .comparison-table tbody td {
+            padding: 18px;
+            vertical-align: middle;
+        }
+
+        .tip-card {
+            height: 100%;
+            padding: 28px;
+            background-color: #ffffff;
+            border-left: 5px solid var(--chicken-gold);
+            border-radius: 14px;
+            box-shadow: 0 8px 26px rgba(55, 35, 28, 0.08);
+        }
+
+        .tip-card h3 {
+            color: var(--chicken-dark);
+            font-size: 1.25rem;
+            font-weight: 850;
+        }
+
+        .btn-chicken {
+            color: #ffffff;
+            background-color: var(--chicken-red);
+            border-color: var(--chicken-red);
+            font-weight: 750;
+        }
+
+        .btn-chicken:hover,
+        .btn-chicken:focus {
+            color: #ffffff;
+            background-color: #812019;
+            border-color: #812019;
+        }
+
+        .btn-gold {
+            color: #2d2117;
+            background-color: var(--chicken-gold);
+            border-color: var(--chicken-gold);
+            font-weight: 800;
+        }
+
+        .btn-gold:hover,
+        .btn-gold:focus {
+            color: #2d2117;
+            background-color: #f1ba58;
+            border-color: #f1ba58;
+        }
+
+        .cta-section {
+            padding: 80px 0;
+            color: #ffffff;
+            text-align: center;
+            background-color: var(--chicken-red);
+        }
+
+        footer {
+            padding: 35px 0;
+            color: #dddddd;
+            background-color: #231714;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+
+        @media (max-width: 767.98px) {
+            .hero {
+                min-height: auto;
+                padding: 75px 0;
+            }
+
+            .section-padding {
+                padding: 55px 0;
+            }
+
+            .featured-card {
+                padding: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                Charleston Chicken Guide
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavigation"
+                aria-controls="mainNavigation"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div
+                class="collapse navbar-collapse"
+                id="mainNavigation"
+            >
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#restaurants">
+                            Chicken Places
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sweet-palm">
+                            Featured Wrap
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Hero -->
+        <header class="hero">
+            <div class="container">
+                <span class="hero-badge">
+                    Charleston Fast Food Guide
+                </span>
+
+                <h1>
+                    Fast Food Places to Buy Chicken in Charleston
+                </h1>
+
+                <p class="lead">
+                    Charleston offers plenty of convenient places to find
+                    fried chicken, grilled chicken, chicken sandwiches,
+                    crispy wings and filling chicken wraps. This guide
+                    highlights recognizable fast-food restaurants along
+                    with local fast-casual and takeout businesses that
+                    make it easy to grab a satisfying chicken meal.
+                </p>
+
+                <div class="mt-4">
+                    <a
+                        class="btn btn-gold btn-lg me-2 mb-2"
+                        href="#restaurants"
+                    >
+                        View Chicken Places
+                    </a>
+
+                    <a
+                        class="btn btn-outline-light btn-lg mb-2"
+                        href="#sweet-palm"
+                    >
+                        See the Featured Wrap
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Introduction -->
+        <section class="section-padding cream-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <p class="section-label">
+                            Quick Charleston Meals
+                        </p>
+
+                        <h2 class="fw-bold mb-4">
+                            Chicken for Lunch, Dinner or Takeout
+                        </h2>
+
+                        <p>
+                            Fast food in Charleston includes more than
+                            drive-through restaurants. The area also has
+                            local cafés, neighborhood takeout counters and
+                            casual restaurants where customers can order
+                            freshly prepared chicken without planning a
+                            formal sit-down meal.
+                        </p>
+
+                        <p>
+                            Some diners want a classic fried chicken
+                            sandwich with pickles and a side of fries.
+                            Others may prefer grilled chicken, spicy wings,
+                            chicken tenders or a chicken Caesar wrap filled
+                            with lettuce, Parmesan and creamy dressing.
+                        </p>
+
+                        <p class="mb-0">
+                            The restaurants below provide a variety of
+                            options for downtown workers, College of
+                            Charleston students, families, visitors and
+                            local residents searching for a convenient
+                            Charleston chicken meal.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="tip-card">
+                            <h3>What This Guide Includes</h3>
+
+                            <ul class="menu-list">
+                                <li>Chicken sandwiches</li>
+                                <li>Chicken Caesar wraps</li>
+                                <li>Fried chicken meals</li>
+                                <li>Chicken nuggets and tenders</li>
+                                <li>Wings and Buffalo chicken</li>
+                                <li>Soul-food chicken plates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurant Cards -->
+        <section class="section-padding" id="restaurants">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">
+                        Where to Eat
+                    </p>
+
+                    <h2>
+                        Popular Charleston Chicken Restaurants
+                    </h2>
+
+                    <p class="mb-0">
+                        These restaurants represent several different
+                        styles of quick chicken dining, including national
+                        fast-food chains, Charleston-based restaurants,
+                        downtown cafés and neighborhood soul-food takeout.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- Sweet Palm Coffee -->
+                    <div class="col-md-6 col-xl-4">
+                        <article class="restaurant-card card">
+                            <div class="card-body">
+                                <div class="restaurant-number">1</div>
+
+                                <span class="restaurant-type">
+                                    Downtown Café
+                                </span>
+
+                                <h3>Sweet Palm Coffee</h3>
+
+                                <p>
+                                    Sweet Palm Coffee offers a convenient
+                                    fast-casual food option on King Street.
+                                    Although it is known as a coffee shop,
+                                    customers can also stop in for wraps,
+                                    breakfast sandwiches, bowls, pastries
+                                    and quick carryout meals.
+                                </p>
+
+                                <p>
+                                    The featured chicken choice is the
+                                    Chicken Caesar Wrap, made with crispy
+                                    chicken, romaine lettuce, croutons,
+                                    Parmesan cheese and house-made Caesar
+                                    dressing.
+                                </p>
+
+                                <ul class="menu-list">
+                                    <li>Chicken Caesar Wrap</li>
+                                    <li>Chicken wrap and salad options</li>
+                                    <li>Coffee, lattes and café drinks</li>
+                                    <li>Fast downtown carryout</li>
+                                </ul>
+
+                                <p class="mt-3 mb-0">
+                                    <strong>Location:</strong><br>
+                                    471 King Street<br>
+                                    Charleston, SC 29403
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Chick-fil-A -->
+                    <div class="col-md-6 col-xl-4">
+                        <article class="restaurant-card card">
+                            <div class="card-body">
+                                <div class="restaurant-number">2</div>
+
+                                <span class="restaurant-type">
+                                    National Fast Food
+                                </span>
+
+                                <h3>Chick-fil-A</h3>
+
+                                <p>
+                                    Chick-fil-A is one of the most
+                                    recognizable fast-food chicken options
+                                    in the Charleston area. The restaurant
+                                    is known for its original chicken
+                                    sandwich, breaded chicken nuggets and
+                                    waffle-cut fries.
+                                </p>
+
+                                <p>
+                                    Charleston-area locations make it a
+                                    convenient choice for customers in
+                                    James Island, West Ashley and other
+                                    nearby neighborhoods.
+                                </p>
+
+                                <ul class="menu-list">
+                                    <li>Original chicken sandwich</li>
+                                    <li>Spicy chicken sandwich</li>
+                                    <li>Grilled chicken choices</li>
+                                    <li>Chicken nuggets</li>
+                                    <li>Waffle-cut fries</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Church's -->
+                    <div class="col-md-6 col-xl-4">
+                        <article class="restaurant-card card">
+                            <div class="card-body">
+                                <div class="restaurant-number">3</div>
+
+                                <span class="restaurant-type">
+                                    Fried Chicken
+                                </span>
+
+                                <h3>Church's Texas Chicken</h3>
+
+                                <p>
+                                    Church's Texas Chicken is a traditional
+                                    fried chicken destination for customers
+                                    looking for crispy chicken pieces,
+                                    tenders, family meals and familiar
+                                    Southern-style sides.
+                                </p>
+
+                                <p>
+                                    Charleston locations include a downtown
+                                    restaurant on Meeting Street and a West
+                                    Ashley restaurant on Sam Rittenberg
+                                    Boulevard.
+                                </p>
+
+                                <ul class="menu-list">
+                                    <li>Fried chicken pieces</li>
+                                    <li>Chicken tenders</li>
+                                    <li>Family chicken meals</li>
+                                    <li>Mashed potatoes and other sides</li>
+                                    <li>Honey-butter biscuits</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Kickin' Chicken -->
+                    <div class="col-md-6 col-xl-6">
+                        <article class="restaurant-card card">
+                            <div class="card-body">
+                                <div class="restaurant-number">4</div>
+
+                                <span class="restaurant-type">
+                                    Charleston Local
+                                </span>
+
+                                <h3>Kickin' Chicken</h3>
+
+                                <p>
+                                    Kickin' Chicken is a Charleston-born
+                                    casual restaurant centered around
+                                    chicken sandwiches, wings, nuggets,
+                                    wraps and shareable appetizers. It is a
+                                    popular option for takeout, casual
+                                    dining and watching sports with
+                                    friends.
+                                </p>
+
+                                <p>
+                                    Customers can choose from fried or
+                                    grilled chicken preparations, Buffalo
+                                    flavors and several signature sandwich
+                                    and wrap combinations. The restaurant
+                                    operates multiple locations throughout
+                                    the Charleston area.
+                                </p>
+
+                                <ul class="menu-list">
+                                    <li>Signature chicken sandwiches</li>
+                                    <li>Chicken wings and nuggets</li>
+                                    <li>Buffalo chicken selections</li>
+                                    <li>Chicken wraps</li>
+                                    <li>Shareable chicken appetizers</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- EastSide Soul Food -->
+                    <div class="col-md-6 col-xl-6">
+                        <article class="restaurant-card card">
+                            <div class="card-body">
+                                <div class="restaurant-number">5</div>
+
+                                <span class="restaurant-type">
+                                    Neighborhood Takeout
+                                </span>
+
+                                <h3>EastSide Soul Food</h3>
+
+                                <p>
+                                    EastSide Soul Food gives downtown
+                                    Charleston diners a locally prepared
+                                    alternative to traditional fast-food
+                                    chains. This neighborhood takeout spot
+                                    serves comforting soul-food meals with
+                                    chicken and classic side dishes.
+                                </p>
+
+                                <p>
+                                    Chicken choices may include fried
+                                    chicken wings, baked chicken or
+                                    barbecue chicken leg quarters. The
+                                    chicken can be paired with foods such
+                                    as red rice, macaroni and cheese,
+                                    collard greens, green beans or
+                                    cornbread.
+                                </p>
+
+                                <ul class="menu-list">
+                                    <li>Fried chicken wings</li>
+                                    <li>Baked chicken leg quarters</li>
+                                    <li>Barbecue chicken leg quarters</li>
+                                    <li>Traditional soul-food sides</li>
+                                    <li>Downtown takeout service</li>
+                                </ul>
+
+                                <p class="mt-3 mb-0">
+                                    <strong>Location:</strong><br>
+                                    46 America Street<br>
+                                    Charleston, SC 29403
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sweet Palm Feature -->
+        <section
+            class="section-padding light-section"
+            id="sweet-palm"
+        >
+            <div class="container">
+                <div class="featured-card">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-8">
+                            <span class="featured-label">
+                                Featured Charleston Wrap
+                            </span>
+
+                            <h2>
+                                Sweet Palm Coffee Chicken Caesar Wrap
+                            </h2>
+
+                            <p class="fs-5">
+                                The Chicken Caesar Wrap at Sweet Palm
+                                Coffee is a filling King Street option for
+                                anyone who wants the flavor of a chicken
+                                Caesar salad in a convenient handheld
+                                meal.
+                            </p>
+
+                            <p>
+                                Crispy chicken is combined with cool
+                                romaine lettuce, crunchy croutons,
+                                Parmesan cheese and house-made Caesar
+                                dressing. The ingredients are rolled
+                                together in a tortilla, creating a
+                                combination of crispy, creamy and savory
+                                flavors.
+                            </p>
+
+                            <div class="mt-4">
+                                <span class="ingredient-badge">
+                                    Crispy Chicken
+                                </span>
+
+                                <span class="ingredient-badge">
+                                    Romaine
+                                </span>
+
+                                <span class="ingredient-badge">
+                                    Croutons
+                                </span>
+
+                                <span class="ingredient-badge">
+                                    Parmesan
+                                </span>
+
+                                <span class="ingredient-badge">
+                                    Caesar Dressing
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="address-box">
+                                <h3>Downtown Location</h3>
+
+                                <p>
+                                    Sweet Palm Coffee<br>
+                                    471 King Street<br>
+                                    Charleston, SC 29403
+                                </p>
+
+                                <p class="mb-0">
+                                    This downtown café can be convenient
+                                    for College of Charleston students,
+                                    King Street shoppers, nearby workers
+                                    and visitors looking for a quick meal.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison -->
+        <section class="section-padding cream-section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">
+                        Compare Your Options
+                    </p>
+
+                    <h2>
+                        Which Charleston Chicken Place Should You Choose?
+                    </h2>
+
+                    <p class="mb-0">
+                        The best choice depends on whether you want a
+                        wrap, a sandwich, a fried chicken meal or a
+                        traditional soul-food plate.
+                    </p>
+                </div>
+
+                <div class="table-responsive comparison-table">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Restaurant</th>
+                                <th scope="col">Best Known For</th>
+                                <th scope="col">Dining Style</th>
+                                <th scope="col">Good Choice For</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Sweet Palm Coffee</strong>
+                                </td>
+                                <td>Chicken Caesar Wrap</td>
+                                <td>Downtown café and carryout</td>
+                                <td>Wraps, coffee and a King Street lunch</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Chick-fil-A</strong>
+                                </td>
+                                <td>Chicken sandwiches and nuggets</td>
+                                <td>Traditional fast food</td>
+                                <td>A familiar and convenient meal</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Church's Texas Chicken</strong>
+                                </td>
+                                <td>Fried chicken and biscuits</td>
+                                <td>Fast food and family meals</td>
+                                <td>Crispy chicken pieces and sides</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Kickin' Chicken</strong>
+                                </td>
+                                <td>Wings, wraps and sandwiches</td>
+                                <td>Local casual restaurant</td>
+                                <td>Groups, takeout and sports dining</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>EastSide Soul Food</strong>
+                                </td>
+                                <td>Chicken plates and Southern sides</td>
+                                <td>Neighborhood takeout</td>
+                                <td>Homestyle Charleston comfort food</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">
+                        Before You Order
+                    </p>
+
+                    <h2>
+                        Tips for Finding a Quick Chicken Meal
+                    </h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="tip-card">
+                            <h3>Choose Your Chicken Style</h3>
+
+                            <p class="mb-0">
+                                Decide whether you want fried, grilled,
+                                spicy, baked or barbecue chicken before
+                                choosing a restaurant. Each location has
+                                a different specialty.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="tip-card">
+                            <h3>Consider a Wrap</h3>
+
+                            <p class="mb-0">
+                                Chicken wraps are convenient for carrying
+                                back to work, eating between classes or
+                                enjoying while spending the day in
+                                downtown Charleston.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="tip-card">
+                            <h3>Check Before Visiting</h3>
+
+                            <p class="mb-0">
+                                Menus, operating hours and item
+                                availability can change. Contact the
+                                restaurant directly before making a
+                                special trip for a particular meal.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="fw-bold">
+                    Find Your Next Charleston Chicken Meal
+                </h2>
+
+                <p
+                    class="fs-5 mx-auto mb-4"
+                    style="max-width: 780px;"
+                >
+                    From a Chicken Caesar Wrap on King Street to fried
+                    chicken, wings, nuggets and soul-food plates,
+                    Charleston has quick chicken choices for almost every
+                    appetite.
+                </p>
+
+                <a
+                    class="btn btn-gold btn-lg me-2 mb-2"
+                    href="#restaurants"
+                >
+                    Browse the Restaurants
+                </a>
+
+                <a
+                    class="btn btn-outline-light btn-lg mb-2"
+                    href="about.html"
+                >
+                    About This Guide
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p class="fw-bold mb-2">
+                Charleston Chicken Guide
+            </p>
+
+            <p class="small mb-0">
+                Highlighting fast-food, fast-casual and takeout chicken
+                options throughout Charleston, South Carolina. Menus,
+                locations, prices and operating hours are subject to
+                change.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+</body>
+</html>
